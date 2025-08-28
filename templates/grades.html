@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submit Your Answer</title>
+</head>
+<body>
+    <h1>Submit Your Answer</h1>
+    <form method="post" action="/grades">
+        <textarea name="answer" rows="6" cols="60" placeholder="Write your answer here...">{{ answer or "" }}</textarea><br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if grade is not none %}
+        <h2>Predicted Grade: {{ grade }}</h2>
+    {% endif %}
+</body>
+</html>
