@@ -1,17 +1,26 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Submit Your Answer</title>
+    <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-    <h1>Submit Your Answer</h1>
-    <form method="post" action="/grades">
-        <textarea name="answer" rows="6" cols="60" placeholder="Write your answer here...">{{ answer or "" }}</textarea><br><br>
-        <button type="submit">Submit</button>
-    </form>
+    <div class="container">
+        <h1>Submit Your Answer</h1>
+        <h2>Question</h2>
+        <h4>NOTE: for the following responses it is assumed the respondents on each AI tool were different I.e. each respondent was only answering questions about one tool meaning responses are independent. This is because wording is unclear as to whether the one cohort provided ratings for all tools or whether each tool had different respondents.      a) To determine whether the ratings differ signficantly between all the tools I would use a One-Way ANOVA. As a One-Way ANOVA is used to compare the means of one question across three or more groups, this makes it a fit test to compare mean usability scores across the four independent groups (ChatGPT, Gemini, Claude and Copilot). All the key assumptions of the test are met as usability is a continuous scale variable, the AI's are categorical independent variables with over two groups. This test would show whether any of the AI platforms significantly differ in their mean ratings, if the ANOVA was signficant then a post-hoc test would show which tools differ to provide further insight. NOTE: to use this test I would confirm key assumptions including normality and using Levene's test for homogeneity of variance, it is also assumed the groups only answered for one AI platform meaning the groups are independent.      If the comparison was only between ChatGPT and Copilot I would use an Independent Samples T-Test. As an ISTT compares the means between two independent groups to test if there is a significant difference, this makes it a fit test to see if ratings differ from ChatGPT to Copilot. This test would allow us to establish if there was a significant difference between the means through the p-value and then which mean is higher through looking at the directions of the means. This test is the standard t-test for testing differences in means between two independent groups. NOTE: I would also check assumptions for this test, including normality and equal/unequal variances.      NOTE: if it was the one group that answered for all of the platforms, then I would have used a paired samples t-test as this is the fit tool for comparing 2 variables for 1 group of people but as previously stated, it is assumed there were different respondents for each AI platform rating.      b) Focussing on only ChatGPT, to identify the top three attributes that consistency rate most highly, I would use Repeated Measures ANOVA. This test is fit as the same respondents have provided the ratings on multiple related attributes meaning they are not independent responses as they all come from the same participants. RMA tests the mean differences across 3 or more related scale variables which is what we are wanting to do. Also all attibutes are rated on the same scale which is important for this RMA. Through looking at all the attibutes for ChatGPT in this RMA we can identify whether respondents value certain attributes significantly more than others. Using the post-hoc pairwise comparisons we can then identify which attributes are rated significantly higher. Although you could just use descriptives to figure out which means are the three highest, this doesn't give you insight into the signficance which means you are more likely to come to conclusions from your sample that aren't relevant to your population, therefore RMA is the best tool to use for this to ensure the top three attributes you idenfity are rating most highly are statistically signficant.<h4>
+        <form method="post" action="/grades" class="form-card">
+            <textarea name="answer" rows="8" placeholder="Write your answer here...">{{ answer or "" }}</textarea>
+            <button type="submit" class="btn submit-btn">Submit</button>
+        </form>
 
-    {% if grade is not none %}
-        <h2>Predicted Grade: {{ grade }}</h2>
-    {% endif %}
+        {% if grade is not none %}
+        <div class="result-card">
+            <h2>Predicted Grade:</h2>
+            <p class="grade-output">{{ grade }}</p>
+        </div>
+        {% endif %}
+    </div>
 </body>
 </html>
