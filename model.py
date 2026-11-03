@@ -74,6 +74,19 @@ class GradeModel:
             if epoch % 10 == 0:
                 print(f"Epoch {epoch}, Loss: {loss.item():.4f}")
 
+        X_test_t = torch.tensor(X_test, dtype=torch.float32)
+        y_test_t = torch.tensor(y_test.values, dtype=torch.float32).unsqueeze(1)
+
+        self.model.eval()
+        with torch.no_grad():
+            preds = self.model(X_test_t)
+        mae = (preds - y_test_t).abs().mean().item()
+        rmse = ((preds - y_test_t) ** 2).mean().sqrt().item()
+
+        baseline_pred = float(y_train.mean())
+        baseline_mae = (y_test_t - baseline_pred).abs().mean().item()
+        print(f"MAE {mae:.2f} | RMSE {rmse:.2f} | baseline MAE {baseline_mae:.2f} (out of 30)")
+
         # Save trained model
         torch.save(self.model.state_dict(), self.model_path)
         print("Model trained and saved!")
@@ -87,4 +100,4 @@ class GradeModel:
             pred = self.model(X_tensor).item()
 
         # Clip to range 0–100
-        return float(max(0, min(100, pred)))
+        return float(max(0, min(30, pred)))
