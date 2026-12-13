@@ -52,13 +52,13 @@ def grades_form(request: Request):
 
 @app.post("/grades", response_class=HTMLResponse)
 def submit_grade(request: Request, answer: str = Form(...)):
-    predicted_grade = model.predict(answer)
+    result = model.predict(answer, return_details=True)
 
     return templates.TemplateResponse(
         request=request,
         name="grades.html",
         context={
-            "grade": round(predicted_grade, 2),
+            "grade": result,
             "answer": answer
         }
     )

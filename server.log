@@ -1,0 +1,25 @@
+INFO:     Will watch for changes in these directories: ['C:\\Users\\Agast\\OneDrive\\\u6587\u6863\\Github\\EduPyTorch']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [12652] using StatReload
+INFO:     Started server process [30804]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'model.py'. Reloading...
+No trained model found: 'charmap' codec can't encode character '\u2705' in position 0: character maps to <undefined>, training a new one...
+Epoch 0, Loss: 645.7504, LR: 0.005000
+Epoch 20, Loss: 30.5754, LR: 0.002500
+Epoch 40, Loss: 24.5088, LR: 0.001250
+Epoch 60, Loss: 16.4945, LR: 0.000625
+Epoch 80, Loss: 13.7848, LR: 0.000313
+
+==================================================
+Model Performance (out of 30 points):
+==================================================
+MAE: 2.563 (baseline: 3.078)
+RMSE: 3.108 (baseline: 3.776)
+R² Score: 0.315
+Correlation: 0.594
+==================================================
+
+Model trained and saved!
+ 
